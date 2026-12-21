@@ -4,7 +4,8 @@ This file records what has been checked, with which commands, and with what resu
 **not yet** checked. A check is listed as passed only if it ran to completion on this release candidate.
 
 **Status: release candidate, not yet published.** Every check in section 3 passed on GitHub's Linux runners. The one
-check not run is `lake check --paranoid` (section 5).
+check not completed is `lake check --paranoid` (section 5): two of its five checkers passed, and the run then ran
+out of memory.
 
 ## 1. What is claimed
 
@@ -93,11 +94,11 @@ cleanup.
   cleanup changed only proof text, and was checked to leave every statement and definition unchanged. These working
   records are not part of this release.
 
-## 5. Not run
+## 5. Not run, or not completed
 
 | Check | Status |
 |---|---|
-| `lake check --paranoid`: the export replayed by the bundled external checkers as well | **not run**. It is expected to need more time and disk than a hosted runner offers; it is to be run on a dedicated Linux machine with bubblewrap. Check 7 ran the same export through Lean's kernel, and checks 8–9 ran the external checkers on the solutions. |
+| `lake check --paranoid`: the full export (Mathlib included) replayed by the bundled external checkers | **partly run** (2026-12-21, GitHub-hosted runner with 8 GB of memory, workflow `.github/workflows/paranoid.yml`, same Lean tree). The Lean paranoid kernel and lean4lean **accepted** the full export. The run then stopped while nanoda was checking it, because the runner ran out of memory; nanoda, con-leche and con-ron have not checked the full export. They did check the solutions of checks 8–9, and Lean's kernel checked the full export in check 7. Completing it needs a machine with more memory (16 GB or more). |
 | Comparison of the toolchain binaries with upstream hashes | **not run**; elan downloads the official release |
 
 ## 6. Commands
@@ -118,5 +119,5 @@ lake env lean --run scripts/ReplayAll.lean RicciGeometry RicciGeometryExamples C
 lake comparator --config comparator.json --paranoid
 lake comparator --config comparator-independent.json --paranoid
 lake check
-lake check --paranoid   # not run (section 5)
+lake check --paranoid   # partly run (section 5)
 ```
