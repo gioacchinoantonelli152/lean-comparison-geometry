@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+title: "Comparison geometry in Lean: the formalized results of the lecture notes \"Topics in Differential Geometry: Comparison Geometry\""
+type: software
+authors:
+  - family-names: Antonelli
+    given-names: Gioacchino
+version: "1.0.0-rc1"
+license: Apache-2.0
+repository-code: "https://github.com/gioacchinoantonelli152/lean-comparison-geometry"
+abstract: >-
+  A Lean 4 / Mathlib library formalizing a substantial part of G. Antonelli's lecture notes
+  "Topics in Differential Geometry: Comparison Geometry" (University of Notre Dame, Fall 2026):
+  comparison theorems, Bochner-type results, Cheng-Yau and Li-Yau estimates, the splitting and
+  soul theorems, Poincare, Sobolev and isoperimetric inequalities, and the Cheeger-Colding theory
+  of Ricci-limit spaces. The statement catalogue lists exactly what is formalized and where it
+  differs from the notes. Written with AI assistance (Claude in Claude Code); see VERIFICATION.md.
+keywords:
+  - Lean
+  - Mathlib
+  - formalization
+  - Riemannian geometry
+  - Ricci curvature
+  - comparison geometry
+  - Cheeger-Colding theory

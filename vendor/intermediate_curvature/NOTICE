@@ -1,0 +1,22 @@
+Lean formalization of Theorem 1.2 of G. Antonelli, "Universal Volume Growth Bounds
+from Positive Intermediate Curvature" (arXiv:2608.14507).
+
+Copyright 2026 Gioacchino Antonelli.
+
+The code and documentation in this repository are licensed under the Apache License,
+Version 2.0 (see LICENSE). They were written with AI assistance; see
+docs/AI-ASSISTANCE.md.
+
+Not covered by this license:
+- The paper arXiv:2608.14507 is not included in this repository and keeps its own
+  terms. Statements quoted from it are quoted for identification only.
+- The references listed in docs/SOURCES.md are cited, not redistributed.
+
+Third-party components:
+- Lean 4 and Mathlib (Apache License 2.0) and their dependencies are fetched by Lake
+  at the revisions pinned in lean-toolchain and lake-manifest.json; they are not
+  redistributed here.
+- docs/quantitative-statements.pdf embeds font subsets of Latin Modern (GUST Font
+  License), the AMS Type 1 Computer Modern and AMS symbol fonts (SIL Open Font
+  License 1.1) and DejaVu Sans Mono (Bitstream Vera / DejaVu font license). All of
+  these licenses permit embedding in documents and redistribution.

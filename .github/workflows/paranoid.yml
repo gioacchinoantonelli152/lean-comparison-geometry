@@ -1,0 +1,54 @@
+name: lake check --paranoid
+
+# On demand only (it takes several hours). It may exceed a hosted runner's limits (6 hours, 16 GB of memory, the
+# disk); disk and memory are logged every 5 minutes to diagnose a failure.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paranoid-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      ELAN_HOME: /opt/elan
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force > /dev/null || true
+          df -h .
+          free -h
+      - name: Install bubblewrap for Lake's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install elan
+        run: |
+          sudo mkdir -p "$ELAN_HOME" && sudo chown "$USER" "$ELAN_HOME"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - name: Put the pinned toolchain's bundled checkers on PATH
+        run: echo "$(dirname "$(elan which lean)")" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache and build once (writes nothing outside .lake)
+        run: |
+          lake exe cache get
+          lake build
+      - name: lake check --paranoid (export, Lean's kernel and the bundled external checkers)
+        run: |
+          set -Eeuo pipefail
+          ( while true; do sleep 300; echo "[resources $(date -u +%H:%M)] disk: $(df -h . | awk 'NR==2{print $4" free"}'), memory: $(free -m | awk 'NR==2{print $3" MB used of "$2}')"; done ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          lake check --paranoid
+      - name: Resources at the end
+        if: always()
+        run: |
+          df -h .
+          free -h

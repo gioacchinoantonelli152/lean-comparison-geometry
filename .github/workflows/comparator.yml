@@ -1,0 +1,62 @@
+name: Comparator
+
+# Runs on every push and pull request that changes code (documentation-only changes are skipped), and on demand.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'CITATION.cff', 'NOTICE', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'CITATION.cff', 'NOTICE', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lectures
+            config: comparator.json
+          - name: independent
+            config: comparator-independent.json
+    name: comparator (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      ELAN_HOME: /opt/elan
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          sudo mkdir -p "$ELAN_HOME" && sudo chown "$USER" "$ELAN_HOME"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - name: Put the pinned toolchain's bundled checkers on PATH
+        run: echo "$(dirname "$(elan which lean)")" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache and build the challenge and solution once
+        run: |
+          lake exe cache get
+          lake build Challenge Solution IndependentLectures
+      - name: lake comparator (standard)
+        run: lake comparator --config ${{ matrix.config }}
+      - name: lake comparator --paranoid (also the bundled external checkers)
+        run: lake comparator --config ${{ matrix.config }} --paranoid

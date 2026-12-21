@@ -1,0 +1,24 @@
+lean-comparison-geometry
+Copyright 2026 Gioacchino Antonelli.
+
+The Lean code, scripts and documentation of this repository, including the statement
+catalogue, are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The statement catalogue (docs/lecture-notes-formalized.tex and .pdf) describes the author's
+lecture notes "Topics in Differential Geometry: Comparison Geometry" (Notre Dame, Fall 2026).
+The lecture notes are published separately on the author's webpage; they are not part of this
+repository and are not licensed here.
+
+Vendored sources (see vendor/*/VENDORED.md), both by the same author:
+- vendor/intermediate_curvature: Copyright 2026 Gioacchino Antonelli, Apache License 2.0;
+  its own LICENSE and NOTICE are included unchanged.
+- vendor/reifenberg_cheeger_colding: Copyright 2026 Gioacchino Antonelli, Apache License 2.0
+  (its LICENSE is included).
+
+Third-party components (not redistributed; fetched by Lake at the pinned revisions):
+- Lean 4 (Apache License 2.0), Mathlib, Batteries, Aesop, Qq, Plausible, ImportGraph,
+  ProofWidgets, LeanSearchClient and Lean4-Cli, each under its own license
+  (Apache License 2.0 for all of these).
+
+docs/lecture-notes-formalized.pdf embeds font subsets of Latin Modern (GUST Font License)
+and DejaVu Sans Mono (Bitstream Vera / DejaVu font license); both permit embedding.

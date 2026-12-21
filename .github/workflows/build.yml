@@ -1,0 +1,104 @@
+name: Build and checks
+
+# Runs on every push and pull request that changes code (documentation-only changes are skipped), and on demand.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'CITATION.cff', 'NOTICE', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'CITATION.cff', 'NOTICE', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      ELAN_HOME: /opt/elan
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          sudo mkdir -p "$ELAN_HOME" && sudo chown "$USER" "$ELAN_HOME"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache (upstream artifacts for the pinned Mathlib revision)
+        run: lake exe cache get
+
+      - name: Build the library, the examples and the bridges (project-owned code from source)
+        run: lake build
+
+      - name: Axiom audit of every project constant
+        run: |
+          set -Eeuo pipefail
+          lake env lean scripts/AxiomAudit.lean | tee axioms.txt
+          grep -q 'unresolved=0' axioms.txt
+          python3 - <<'PY'
+          import re
+          line = next(l for l in open('axioms.txt') if l.startswith('SWEEP axioms='))
+          axs = set(re.findall(r'[\w.]+', line.split('=', 1)[1]))
+          assert axs == {'propext', 'Classical.choice', 'Quot.sound'}, axs
+          PY
+
+      - name: Challenges and solutions compile; local statement comparison
+        run: |
+          set -Eeuo pipefail
+          lake build Challenge Solution IndependentLectures
+          dump() { lake env lean "scripts/$1.lean" > "$2" || { cat "$2"; exit 1; }; }
+          dump DumpChallenge Challenge.dump
+          dump DumpSolution Solution.dump
+          python3 scripts/compare_challenges.py Challenge.dump Solution.dump
+          dump DumpIndependentChallenge IChallenge.dump
+          dump DumpIndependentSolution ISolution.dump
+          python3 scripts/compare_challenges.py IChallenge.dump ISolution.dump
+
+      - name: Kernel replay of every project constant
+        run: lake env lean --run scripts/ReplayAll.lean RicciGeometry RicciGeometryExamples CatalogueBridges
+
+  kernel-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      ELAN_HOME: /opt/elan
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force > /dev/null || true
+          df -h .
+      - name: Install bubblewrap for Lake's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install elan
+        run: |
+          sudo mkdir -p "$ELAN_HOME" && sudo chown "$USER" "$ELAN_HOME"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - name: Put the pinned toolchain's bundled checkers on PATH
+        run: echo "$(dirname "$(elan which lean)")" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache and build once (writes nothing outside .lake)
+        run: |
+          lake exe cache get
+          lake build
+      - name: lake check (export and replay through the kernel)
+        run: lake check

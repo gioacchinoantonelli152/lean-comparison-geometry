@@ -1,0 +1,24 @@
+{
+  "challenge_module": "IndependentLectures.Challenge",
+  "solution_module": "IndependentLectures.Solution",
+  "theorem_names": [
+    "IndependentLectures.bonnet_myers",
+    "IndependentLectures.bishop_gromov_ratio",
+    "IndependentLectures.volume_ball_le_euclidean",
+    "IndependentLectures.linear_volume_growth",
+    "IndependentLectures.cheeger_gromoll_splitting"
+  ],
+  "definition_names": [
+    "IndependentLectures.E",
+    "IndependentLectures.sn",
+    "IndependentLectures.omega",
+    "IndependentLectures.V",
+    "IndependentLectures.IsLine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

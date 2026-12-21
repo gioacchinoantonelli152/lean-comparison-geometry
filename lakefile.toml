@@ -1,0 +1,48 @@
+name = "ricci_geometry"
+version = "0.1.0"
+defaultTargets = ["RicciGeometry", "RicciGeometryExamples", "Verification"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "2658fa596a2dd836c4fde9c8b9b765966799703e"
+
+# Source snapshots of two project-owned dependencies, vendored at their pinned
+# commits (see vendor/*/VENDORED.md). Their namespaces are unchanged.
+[[require]]
+name = "intermediate_curvature"
+path = "vendor/intermediate_curvature"
+
+[[require]]
+name = "reifenberg_cheeger_colding"
+path = "vendor/reifenberg_cheeger_colding"
+
+[[lean_lib]]
+name = "RicciGeometry"
+
+[[lean_lib]]
+name = "RicciGeometryExamples"
+
+# Composition lemmas behind catalogue entries (verification/CatalogueBridges.lean).
+[[lean_lib]]
+name = "Verification"
+srcDir = "verification"
+roots = ["CatalogueBridges"]
+
+# Readable challenges (statements with intentional `sorry` placeholders, one file per lecture)
+# and their solutions by the library. Not default targets: the library never imports them.
+# Checked by `lake comparator` (comparator.json) or scripts/compare_challenges.py.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# Headline results specified independently of the library (blind, from the notes, reusing the
+# audited `IndependentSpec` of intermediate_curvature), and their solutions.
+[[lean_lib]]
+name = "IndependentLectures"
+globs = ["IndependentLectures.+"]
