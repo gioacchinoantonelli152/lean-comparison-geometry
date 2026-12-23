@@ -1,11 +1,11 @@
 # Verification
 
 This file records what has been checked, with which commands, and with what result. It also records what is
-**not yet** checked. A check is listed as passed only if it ran to completion on this release candidate.
+**not yet** checked. A check is listed as passed only if it ran to completion on this release.
 
-**Status: release candidate, not yet published.** Every check in section 3 passed on GitHub's Linux runners. The one
-check not completed is `lake check --paranoid` (section 5): two of its five checkers passed, and the run then ran
-out of memory.
+**Status: version 1.0.0.** Every check in section 3 passed on GitHub's Linux runners. `lake check --paranoid`
+(section 5) ran on the full export: four of its five checkers and Lean's default kernel accepted it; the fifth,
+nanoda, ran out of stack space before finishing (it accepted the solutions of checks 8–9).
 
 ## 1. What is claimed
 
@@ -53,7 +53,7 @@ the notes stated in its coloured remark.
 - `lake check` (check 7) re-checks Mathlib's constants too, through Lean's kernel, so the cached artifacts are not
   trusted for the kernel check.
 
-## 3. Checks on this release candidate
+## 3. Checks on this release
 
 The checks ran on GitHub-hosted Linux runners (`ubuntu-24.04`), from a fresh clone, on 2026-12-21, with the two
 workflows in `.github/workflows/` ("Build and checks": jobs `build` and `kernel-check`; "Comparator": jobs `lectures`
@@ -73,7 +73,7 @@ changes code; the README badges show the latest result.
 | 8 | Per-lecture challenges | `lake comparator --config comparator.json`, then with `--paranoid` | **passed**: statements match. The solution (85,858 declarations) is accepted by the Lean paranoid kernel, lean4lean, nanoda, con-leche and con-ron |
 | 9 | Independent headline results | `lake comparator --config comparator-independent.json`, then with `--paranoid` | **passed**: statements match. The solution (66,343 declarations) is accepted by the same five checkers |
 
-Checks 1–6 also passed locally on macOS (Apple M1) on an earlier tree of this candidate, before the comment-only
+Checks 1–6 also passed locally on macOS (Apple M1) on an earlier tree of this release, before the comment-only
 cleanup.
 
 ## 4. Review status and AI assistance
@@ -98,7 +98,7 @@ cleanup.
 
 | Check | Status |
 |---|---|
-| `lake check --paranoid`: the full export (Mathlib included) replayed by the bundled external checkers | **partly run** (2026-12-21, GitHub-hosted runner with 8 GB of memory, workflow `.github/workflows/paranoid.yml`, same Lean tree). The Lean paranoid kernel and lean4lean **accepted** the full export. The run then stopped while nanoda was checking it, because the runner ran out of memory; nanoda, con-leche and con-ron have not checked the full export. They did check the solutions of checks 8–9, and Lean's kernel checked the full export in check 7. Completing it needs a machine with more memory (16 GB or more). |
+| `lake check --paranoid`: the full export (Mathlib included, 438,733 declarations) replayed by Lean's kernel and the bundled external checkers | **four of its five checkers passed** (2026-12-23, GitHub-hosted runner with 16 GB of memory and 32 GB of swap, workflow `.github/workflows/paranoid.yml`, [run 51389622342](https://github.com/gioacchinoantonelli152/lean-comparison-geometry/actions/runs/51389622342), same Lean tree). The Lean paranoid kernel, lean4lean, con-leche, con-ron and Lean's default kernel **accepted** the full export. nanoda did not finish: after about two hours it aborted with a stack overflow in one of its threads (exit code 134), without reporting any declaration as ill-typed. nanoda did accept the solutions of checks 8–9, which contain every cited result and its dependencies. |
 | Comparison of the toolchain binaries with upstream hashes | **not run**; elan downloads the official release |
 
 ## 6. Commands
@@ -119,5 +119,5 @@ lake env lean --run scripts/ReplayAll.lean RicciGeometry RicciGeometryExamples C
 lake comparator --config comparator.json --paranoid
 lake comparator --config comparator-independent.json --paranoid
 lake check
-lake check --paranoid   # partly run (section 5)
+lake check --paranoid   # nanoda did not finish (section 5)
 ```

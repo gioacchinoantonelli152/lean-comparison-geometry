@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Antonelli
     given-names: Gioacchino
-version: "1.0.0-rc1"
+version: "1.0.0"
+date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/gioacchinoantonelli152/lean-comparison-geometry"
 abstract: >-
