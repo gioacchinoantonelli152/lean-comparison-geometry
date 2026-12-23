@@ -1,7 +1,7 @@
 name: lake check --paranoid
 
 # On demand only (it takes several hours). It may exceed a hosted runner's limits (6 hours, 16 GB of memory, the
-# disk); disk and memory are logged every 5 minutes to diagnose a failure.
+# disk), so 32 GB of swap is added; disk, memory and swap are logged every 5 minutes to diagnose a failure.
 on:
   workflow_dispatch:
 
@@ -23,6 +23,15 @@ jobs:
           sudo docker image prune --all --force > /dev/null || true
           df -h .
           free -h
+      - name: Add 32 GB of swap (the external checker nanoda needs more than the runner's 16 GB of memory)
+        run: |
+          set -Eeuo pipefail
+          sudo fallocate -l 32G /swapfile-paranoid
+          sudo chmod 600 /swapfile-paranoid
+          sudo mkswap /swapfile-paranoid >/dev/null
+          sudo swapon /swapfile-paranoid
+          free -h
+          df -h .
       - name: Install bubblewrap for Lake's sandbox
         run: |
           sudo apt-get update -qq >/dev/null
@@ -43,7 +52,7 @@ jobs:
       - name: lake check --paranoid (export, Lean's kernel and the bundled external checkers)
         run: |
           set -Eeuo pipefail
-          ( while true; do sleep 300; echo "[resources $(date -u +%H:%M)] disk: $(df -h . | awk 'NR==2{print $4" free"}'), memory: $(free -m | awk 'NR==2{print $3" MB used of "$2}')"; done ) &
+          ( while true; do sleep 300; echo "[resources $(date -u +%H:%M)] disk: $(df -h . | awk 'NR==2{print $4" free"}'), memory: $(free -m | awk 'NR==2{print $3" MB used of "$2}'), swap: $(free -m | awk 'NR==3{print $3" MB used of "$2}')"; done ) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
           lake check --paranoid
