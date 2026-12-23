@@ -97,7 +97,7 @@ to `lake comparator` for machines without bubblewrap. To rebuild the catalogue P
 ## AI assistance and review
 
 The Lean code, the catalogue and the verification scripts were written with AI assistance (Claude models in Claude
-Code), under the author's direction and rulings on scope and readings. Correctness of every proof is checked by
+Code, used through a Claude Team subscription), under the author's direction and rulings on scope and readings. Correctness of every proof is checked by
 Lean's kernel. Whether each statement means what the notes say was checked by independent AI reviewers, against the
 notes and against the Lean declarations. The author has read the catalogue and revised the lecture notes in
 response, but has not yet reviewed every Lean statement line by line.
