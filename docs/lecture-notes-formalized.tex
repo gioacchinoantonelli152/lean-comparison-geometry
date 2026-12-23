@@ -77,8 +77,8 @@ interested in a result should check the cited Lean declaration, or its readable 
 \paragraph{Provenance.}
 \begin{itemize}
 \item Lecture notes: G.~Antonelli, \emph{Topics in Differential Geometry: Comparison Geometry}, notes for a course
-at the University of Notre Dame, Fall 2026. Version of December 21, 2026 (title-page date), 138 pages. SHA-256 of the
-PDF:\\ \texttt{c5a44ecde040381dbd6679eaaebfcdcdd6626283b5283f56701b5027c9cd85a6}.\\ The notes are publicly available on the
+at the University of Notre Dame, Fall 2026. Version of December 23, 2026 (title-page date), 138 pages. SHA-256 of the
+PDF:\\ \texttt{26fcfaa104e235d47920aa626f65d48ef52a55298dffa16afcd9b701f527b7f8}.\\ The notes are publicly available on the
 author's webpage.
 \item Lean sources: \url{https://github.com/gioacchinoantonelli152/lean-comparison-geometry},\\ commit \texttt{256ef36bcdf29c2c76f536d49286ee0ab1343c8f}.\\ All Lean links point to files at this commit.
 It also contains the sources of two supporting libraries from the author's related formalization
@@ -502,7 +502,7 @@ Let $(M^n,g)$ be closed and connected and $p\ge1$. If $\langle\mathcal R_p\omega
 
 \leanrefs{\href{https://github.com/gioacchinoantonelli152/lean-comparison-geometry/blob/256ef36bcdf29c2c76f536d49286ee0ab1343c8f/RicciGeometry/HodgeAnalysis/HodgeTheorem.lean\#L107}{\lean{RicciGeometry.exercise_5_12_deRham}}\enspace{\color{refgray}\lean{RicciGeometry/HodgeAnalysis/HodgeTheorem.lean}}}
 
-\deviation{Only the inequality $b_p(M)\le\binom np$ is formalized; the characterization of equality ($b_p(M)=\binom np$ if and only if $M\simeq\R^n/\mathbb Z^n$) is not formalized in either direction.}{4.12}
+\deviation{Only the inequality $b_p(M)\le\binom np$ is formalized; the characterization of equality ($b_p(M)=\binom np$ if and only if $M$ is a flat torus) is not formalized in either direction.}{4.12}
 
 \end{exercise}
 
@@ -1973,6 +1973,8 @@ where $B_1((z,0^k))$ is the unit ball in $Z\times\R^k$.
 
 \leanrefs{\href{https://github.com/gioacchinoantonelli152/lean-comparison-geometry/blob/256ef36bcdf29c2c76f536d49286ee0ab1343c8f/RicciGeometry/Splitting/SplittingSpaceFixed.lean\#L39}{\lean{RicciGeometry.splitting_space_of_splitting_map}}\enspace{\color{refgray}\lean{RicciGeometry/Splitting/SplittingSpaceFixed.lean}}}
 
+\deviation{The notes assume only $\Ric\ge-(n-1)$; this entry assumes $\Ric\ge-(n-1)\delta$. The statement with $\Ric\ge-(n-1)$, exactly as printed, is entry~17.1 (Theorem 17.1 of the notes).}{16.10}
+
 \end{theorem}
 
 \begin{theorem}[From splitting spaces to splitting maps]\label{entry:16.11}
@@ -2271,7 +2273,7 @@ singular strata of noncollapsed limits.
 
 \subsection*{Synthetic Ricci curvature: RCD spaces (Lectures 16 and 18)}
 \begin{itemize}
-\item \textbf{Gigli: the splitting theorem for $\mathrm{RCD}(0,N)$ spaces.} An $\mathrm{RCD}(0,N)$ space, $N\ge2$,
+\item \textbf{Gigli: the splitting theorem for $\mathrm{RCD}(0,N)$ spaces.} An $\mathrm{RCD}(0,N)$ space, $N\ge1$,
 containing a line in the support of its measure is isomorphic, as a metric measure space, to a product
 $Y\times\R$.
 \item \textbf{Ketterer: cones over $\mathrm{RCD}$ spaces.} The $(k,N)$-cone over an $\mathrm{RCD}(N-1,N)$ space of

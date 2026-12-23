@@ -11,7 +11,7 @@ A Lean 4 / Mathlib library formalizing a substantial part of the lecture notes
 Every formalized result is checked by Lean's kernel and depends only on Lean's three standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
-The lecture notes (version of December 21, 2026) are publicly available on the author's webpage; they are not part of
+The lecture notes (version of December 23, 2026) are publicly available on the author's webpage; they are not part of
 this repository.
 
 **Start here: the statement catalogue**
