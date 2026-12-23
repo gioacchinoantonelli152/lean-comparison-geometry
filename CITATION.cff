@@ -7,6 +7,14 @@ authors:
     given-names: Gioacchino
 version: "1.0.0"
 date-released: "2026-12-23"
+doi: 10.5281/zenodo.25583433
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25583433
+    description: "Concept DOI: all versions"
+  - type: doi
+    value: 10.5281/zenodo.25583434
+    description: "Version 1.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/gioacchinoantonelli152/lean-comparison-geometry"
 abstract: >-

@@ -2,6 +2,7 @@
 
 [![Build and checks](https://github.com/gioacchinoantonelli152/lean-comparison-geometry/actions/workflows/build.yml/badge.svg)](https://github.com/gioacchinoantonelli152/lean-comparison-geometry/actions/workflows/build.yml)
 [![Comparator](https://github.com/gioacchinoantonelli152/lean-comparison-geometry/actions/workflows/comparator.yml/badge.svg)](https://github.com/gioacchinoantonelli152/lean-comparison-geometry/actions/workflows/comparator.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25583433.svg)](https://doi.org/10.5281/zenodo.25583433)
 
 A Lean 4 / Mathlib library formalizing a substantial part of the lecture notes
 
@@ -42,7 +43,7 @@ The formalized results include:
 | [`docs/lecture-notes-formalized.pdf`](docs/lecture-notes-formalized.pdf) | the statement catalogue (its LaTeX source is `docs/lecture-notes-formalized.tex`) |
 | [`VERIFICATION.md`](VERIFICATION.md) | what was checked, how to reproduce it, the review status, and the limitations |
 | `LICENSE`, `NOTICE` | license and attribution |
-| `CITATION.cff` | how to cite this work (GitHub shows a "Cite this repository" button from it) |
+| `CITATION.cff` | how to cite this work (GitHub shows a "Cite this repository" button from it). Archived on Zenodo: DOI [10.5281/zenodo.25583433](https://doi.org/10.5281/zenodo.25583433) (all versions); version 1.0.0 is [10.5281/zenodo.25583434](https://doi.org/10.5281/zenodo.25583434) |
 
 **The Lean code:**
 
