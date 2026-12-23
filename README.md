@@ -8,13 +8,17 @@ A Lean 4 / Mathlib library formalizing a substantial part of the lecture notes
 > G. Antonelli, *Topics in Differential Geometry: Comparison Geometry*, notes for a course at the University of
 > Notre Dame, Fall 2026.
 
+Every formalized result is checked by Lean's kernel and depends only on Lean's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`).
+
 The lecture notes (version of December 21, 2026) are publicly available on the author's webpage; they are not part of
 this repository.
 
 **Start here: the statement catalogue**
 [`docs/lecture-notes-formalized.pdf`](docs/lecture-notes-formalized.pdf). It lists, lecture by lecture, the definitions
 and results of the notes that are formalized: 139 entries in 17 lectures. Each entry states in ordinary mathematical
-language exactly what the cited Lean declarations prove, and links to them. Where a formal statement differs from the
+language what the cited Lean declarations prove, and links to them; this translation was made by AI, and the Lean
+code is the authoritative statement. Where a formal statement differs from the
 notes, a short remark in colour says so. The last section lists the main results of the notes that are **not**
 formalized, so this release does not formalize every statement of the notes.
 
