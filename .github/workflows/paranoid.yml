@@ -2,6 +2,7 @@ name: lake check --paranoid
 
 # On demand only (it takes several hours). It may exceed a hosted runner's limits (6 hours, 16 GB of memory, the
 # disk), so 32 GB of swap is added; disk, memory and swap are logged every 5 minutes to diagnose a failure.
+# The stack limits are raised because nanoda overflowed a thread stack on the full export (run 51389622342).
 on:
   workflow_dispatch:
 
@@ -55,6 +56,8 @@ jobs:
           ( while true; do sleep 300; echo "[resources $(date -u +%H:%M)] disk: $(df -h . | awk 'NR==2{print $4" free"}'), memory: $(free -m | awk 'NR==2{print $3" MB used of "$2}'), swap: $(free -m | awk 'NR==3{print $3" MB used of "$2}')"; done ) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          ulimit -s unlimited
+          export RUST_MIN_STACK=4294967296   # 4 GiB default stack for threads spawned by the Rust checkers
           lake check --paranoid
       - name: Resources at the end
         if: always()
